@@ -1,0 +1,19 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Việc của Cậu Hùng: xây tầng 3</title><style>
+body{font-family:-apple-system,system-ui,Roboto,sans-serif;margin:0;background:#f5f5f4;color:#1c1917;line-height:1.45}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}h1{font-size:26px;margin:0 0 8px}
+.note{color:#57534e;font-size:15px;margin:0 0 14px}.bar{height:8px;background:#e7e5e4;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:#16a34a;width:0;transition:width .2s}#count{font-size:14px;color:#57534e;margin:4px 0 16px}
+section{background:#fff;border:1px solid #e7e5e4;border-radius:12px;padding:14px 16px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 10px}label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:16px;border-top:1px solid #f5f5f4}
+label:first-of-type{border-top:0}input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:#16a34a}
+input:checked+span{text-decoration:line-through;color:#a8a29e}</style></head><body><main>
+<h1>Việc của Cậu Hùng: xây tầng 3</h1>
+<p class="note">Theo thứ tự thời gian, ngày âm lịch. Lập ngày mùng 5 tháng 11. Mốc chính: mùng 9 động thổ, dỡ mái; khoảng 25/11 thợ Tuấn vào làm, xong trước 22 tháng Chạp.</p>
+<div class="bar"><i id="fill"></i></div><div id="count"></div><section><h2>Hôm nay – mai (mùng 5–6)</h2><label><input type="checkbox" data-id="hung0"><span>Tối nay đưa Sơn sang nhà chú Trung nhờ dỡ mái mùng 9.</span></label><label><input type="checkbox" data-id="hung1"><span>Gọi thợ điện nước sang làm ngay đường thoát nước, xong trước khi dỡ mái để gạch ngói không làm vỡ ống.</span></label></section><section><h2>Mùng 7–8</h2><label><input type="checkbox" data-id="hung2"><span>Gửi Sơn số thợ cắt bê tông (nếu lỗ lên tầng 3 phải mở rộng).</span></label></section><section><h2>Mùng 10 – 24: chuẩn bị, chốt thợ</h2><label><input type="checkbox" data-id="hung3"><span>Có mặt cùng Sơn khi Tuấn đến xem nhà. Không kể chuyện thợ trước hẹn lùi sang năm.</span></label><label><input type="checkbox" data-id="hung4"><span>Cho ô tô chở vật liệu vào sân của cậu và cẩu lên mái nhà chị.</span></label><label><input type="checkbox" data-id="hung5"><span>Xem giúp hợp đồng với Tuấn trước khi Sơn ký: ngày vào, ngày xong, giá, bảo hành, tiền giữ lại.</span></label></section><section><h2>25/11 – 22/12: thi công</h2><label><input type="checkbox" data-id="hung6"><span>Báo trước lịch cậu tập kết vật liệu (cuối tháng Chạp) và dỡ nhà (mùng 4 Tết) để bên nhà chị chuyển vật liệu xong trước.</span></label></section><section><h2>Sau Tết</h2><label><input type="checkbox" data-id="hung7"><span>Mua lại tôn cũ nếu cậu cần làm mái quán hoặc rào.</span></label></section>
+<p class="note">Tick xong việc nào thì đánh dấu; máy này sẽ nhớ.</p></main>
+<script>
+var b=[].slice.call(document.querySelectorAll("input"));
+function up(){var n=b.filter(function(x){return x.checked}).length;document.getElementById("count").textContent="Đã xong "+n+"/"+b.length;document.getElementById("fill").style.width=(100*n/b.length)+"%"}
+b.forEach(function(x){try{x.checked=localStorage.getItem("t3:"+x.dataset.id)=="1"}catch(e){}x.addEventListener("change",function(){try{localStorage.setItem("t3:"+x.dataset.id,x.checked?"1":"0")}catch(e){}up()})});up();
+</script></body></html>
